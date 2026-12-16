@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Tipologi Struktur Ekonomi Kalsel - BPS Theme</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js untuk Grafik Interaktif -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        bps: {
+                            blueDark: '#003865',
+                            blue: '#0066B2',
+                            blueLight: '#E8F2FA',
+                            green: '#549E39',
+                            greenLight: '#EDF6EA',
+                            orange: '#E87722',
+                            orangeLight: '#FDF1E8',
+                            grayText: '#374151',
+                            bgLight: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* Transisi Slide */
+        .slide {
+            display: none;
+            animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Custom Scrollbar untuk layar mobile/kecil */
+        .slide-body::-webkit-scrollbar {
+            width: 5px;
+        }
+        .slide-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .slide-body::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col items-center justify-center p-2 sm:p-4 md:p-6">
+
+    <!-- Container Utama Slide (Rasio 16:9 Responsif) -->
+    <main id="presentation-container" class="relative w-full max-w-6xl h-full max-h-[680px] bg-bps-bgLight rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-slate-700/50">
+
+        <!-- =====================================================================
+             SLIDE 1: HALAMAN JUDUL (CUSTOM BPS COVER)
+             ===================================================================== -->
+        <section class="slide active flex-col justify-between h-full w-full bg-bps-blueDark text-white relative overflow-hidden" data-slide="1">
+            <!-- Aksen Tiga Garis Vertikal BPS di Sisi Kiri -->
+            <div class="absolute inset-y-0 left-0 flex z-10">
+                <div class="w-2.5 sm:w-4 h-full bg-bps-blue"></div>
+                <div class="w-2.5 sm:w-4 h-full bg-bps-green"></div>
+                <div class="w-2.5 sm:w-4 h-full bg-bps-orange"></div>
+            </div>
+
+            <!-- Ornamen Lingkaran Geometris Transparan -->
+            <div class="absolute -bottom-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-bps-blue opacity-35 pointer-events-none"></div>
+            <div class="absolute -top-16 -right-12 w-56 sm:w-72 h-56 sm:h-72 rounded-full bg-bps-green opacity-20 pointer-events-none"></div>
+
+            <!-- Konten Cover -->
+            <div class="flex-1 flex flex-col justify-center pl-12 sm:pl-20 pr-6 sm:pr-14 py-8 z-10">
+                <div class="inline-flex items-center gap-2 bg-bps-orange text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-md w-fit shadow-md mb-5 tracking-wide">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>KAJIAN EKONOMI REGIONAL KALIMANTAN SELATAN</span>
+                </div>
+
+                <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4 max-w-4xl">
+                    Analisis Tipologi Struktur Ekonomi Kabupaten/Kota di Kalimantan Selatan
+                </h1>
+
+                <p class="text-sm sm:text-lg md:text-xl text-bps-blueLight font-normal max-w-3xl leading-relaxed mb-8">
+                    Pendekatan <em class="italic font-medium">Principal Component Analysis</em> (PCA) dan Klasterisasi Multivariat pada Distribusi PDRB 17 Lapangan Usaha (2025)
+                </p>
+
+                <!-- Garis Pemisah 3 Warna BPS -->
+                <div class="grid grid-cols-3 gap-1.5 w-full max-w-md h-1.5 mb-6">
+                    <div class="bg-bps-blue rounded-full"></div>
+                    <div class="bg-bps-green rounded-full"></div>
+                    <div class="bg-bps-orange rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-200 max-w-2xl">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-bps-orange">
+                            <i class="fa-solid fa-database"></i>
+                        </span>
+                        <div>
+                            <span class="text-slate-400 block text-[11px] uppercase tracking-wider">Basis Data</span>
+                            <strong class="font-semibold">BPS Provinsi Kalimantan Selatan</strong>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-bps-green">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </span>
+                        <div>
+                            <span class="text-slate-400 block text-[11px] uppercase tracking-wider">Cakupan Wilayah</span>
+                            <strong class="font-semibold">13 Kabupaten/Kota (11 Kab, 2 Kota)</strong>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 sm:col-span-2">
+                        <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-bps-blue">
+                            <i class="fa-solid fa-users"></i>
+                        </span>
+                        <div>
+                            <span class="text-slate-400 block text-[11px] uppercase tracking-wider">Penulis</span>
+                            <strong class="font-semibold">Muhammad Ali Rizqan &amp; Muhammad Zaky Musyarof</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Khusus Cover -->
+            <div class="pl-12 sm:pl-20 pr-6 py-3 bg-black/20 text-xs text-slate-300 flex justify-between items-center z-10">
+                <span class="font-bold tracking-wider text-white">BADAN PUSAT STATISTIK</span>
+                <span>Publikasi PDRB Menurut Lapangan Usaha 2025</span>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SLIDE 2: LATAR BELAKANG & KONTEKS MAKRO
+             ===================================================================== -->
+        <section class="slide flex-col h-full w-full" data-slide="2">
+            <!-- Header Slide BPS -->
+            <header class="bg-bps-blueDark text-white px-6 py-3.5 flex items-center justify-between shrink-0">
+                <h2 class="text-base sm:text-xl font-bold tracking-tight">Latar Belakang: Ketimpangan Struktural & Konteks Wilayah</h2>
+                <div class="hidden sm:flex items-center gap-1.5">
+                    <span class="w-6 h-2 bg-bps-blue rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-green rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-orange rounded-sm"></span>
+                </div>
+            </header>
+            <div class="grid grid-cols-3 h-1 w-full shrink-0">
+                <div class="bg-bps-blue"></div>
+                <div class="bg-bps-green"></div>
+                <div class="bg-bps-orange"></div>
+            </div>
+
+            <!-- Body Slide -->
+            <div class="slide-body flex-1 p-5 sm:p-7 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+                <!-- Kolom Kiri -->
+                <div class="flex flex-col gap-4">
+                    <div class="bg-bps-blueLight/70 border-l-4 border-bps-blue rounded-xl p-4 shadow-sm flex-1">
+                        <h3 class="text-bps-blueDark font-bold text-sm sm:text-base mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-earth-asia text-bps-blue"></i> Konteks Nasional & Pulau Kalimantan
+                        </h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-bps-grayText leading-relaxed list-disc pl-5">
+                            <li>Perekonomian nasional masih terpusat di <strong>Pulau Jawa (≈ 57% PDB)</strong>, sedangkan Pulau Kalimantan hanya menyumbang <strong>8,24%–9%</strong>.</li>
+                            <li>Ketimpangan regional di Kalimantan sangat tinggi dengan <strong>Indeks Williamson 0,69</strong> (tertinggi ke-2 setelah Jawa–Bali).</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-bps-orangeLight/70 border-l-4 border-bps-orange rounded-xl p-4 shadow-sm flex-1">
+                        <h3 class="text-bps-orange font-bold text-sm sm:text-base mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-fire-flame-curved"></i> Dinamika Kalimantan Selatan (2021–2025)
+                        </h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-bps-grayText leading-relaxed list-disc pl-5">
+                            <li>Kinerja ekonomi sangat dipengaruhi fluktuasi harga komoditas global, terutama <strong>batubara dan CPO</strong>.</li>
+                            <li>Kontras tajam antara wilayah berbasis tambang (<em>Tanah Bumbu, Balangan</em>), agraris (<em>HSU</em>), dan kutub jasa (<em>Banjarmasin</em>).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan -->
+                <div class="flex flex-col justify-between gap-4">
+                    <div class="bg-bps-greenLight/70 border-l-4 border-bps-green rounded-xl p-4 shadow-sm flex-1">
+                        <h3 class="text-bps-green font-bold text-sm sm:text-base mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye"></i> Urgensi & Tujuan Penelitian
+                        </h3>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-bps-grayText leading-relaxed list-disc pl-5">
+                            <li>Pendekatan kebijakan pembangunan yang seragam tidak lagi efektif menghadapi heterogenitas 13 kabupaten/kota.</li>
+                            <li>Agregasi makro 3 sektor menyamarkan perbedaan subsektor ekstraktif vs agraris maupun variasi sektor jasa.</li>
+                            <li><strong>Tujuan:</strong> Memetakan tipologi 13 kab/kota secara objektif berdasarkan <strong>17 lapangan usaha PDRB</strong> menggunakan <strong>PCA</strong> dan <strong>K-Means++</strong>.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Kartu Metrik Ringkas -->
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="bg-white border-2 border-bps-blue rounded-xl p-3 text-center shadow-sm">
+                            <span class="block text-xl sm:text-2xl font-extrabold text-bps-blue">13</span>
+                            <span class="text-[11px] sm:text-xs font-medium text-slate-600">Kab/Kota Kalsel</span>
+                        </div>
+                        <div class="bg-white border-2 border-bps-green rounded-xl p-3 text-center shadow-sm">
+                            <span class="block text-xl sm:text-2xl font-extrabold text-bps-green">17</span>
+                            <span class="text-[11px] sm:text-xs font-medium text-slate-600">Lapangan Usaha</span>
+                        </div>
+                        <div class="bg-white border-2 border-bps-orange rounded-xl p-3 text-center shadow-sm">
+                            <span class="block text-xl sm:text-2xl font-extrabold text-bps-orange">2025</span>
+                            <span class="text-[11px] sm:text-xs font-medium text-slate-600">Periode Data</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Slide -->
+            <footer class="bg-white border-t border-slate-200 px-6 py-2 text-[11px] sm:text-xs flex justify-between items-center shrink-0">
+                <span class="font-bold text-bps-blueDark">BADAN PUSAT STATISTIK</span>
+                <span class="hidden sm:inline text-slate-500">Tipologi Struktur Ekonomi Kab/Kota Kalsel (2025)</span>
+                <span class="font-bold text-bps-blueDark slide-counter">2 / 10</span>
+            </footer>
+        </section>
+
+        <!-- =====================================================================
+             SLIDE 3: DATA & METODOLOGI PENELITIAN
+             ===================================================================== -->
+        <section class="slide flex-col h-full w-full" data-slide="3">
+            <header class="bg-bps-blueDark text-white px-6 py-3.5 flex items-center justify-between shrink-0">
+                <h2 class="text-base sm:text-xl font-bold tracking-tight">Data dan Tahapan Metodologi Analisis</h2>
+                <div class="hidden sm:flex items-center gap-1.5">
+                    <span class="w-6 h-2 bg-bps-blue rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-green rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-orange rounded-sm"></span>
+                </div>
+            </header>
+            <div class="grid grid-cols-3 h-1 w-full shrink-0">
+                <div class="bg-bps-blue"></div>
+                <div class="bg-bps-green"></div>
+                <div class="bg-bps-orange"></div>
+            </div>
+
+            <div class="slide-body flex-1 p-5 sm:p-7 overflow-y-auto flex flex-col justify-center gap-5">
+                <!-- Box Sumber Data -->
+                <div class="bg-bps-blueLight border border-bps-blue/30 rounded-xl p-4 shadow-sm">
+                    <h3 class="text-bps-blueDark font-bold text-sm sm:text-base mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-table-list text-bps-blue"></i> Sumber Data & Ruang Lingkup Variabel
+                    </h3>
+                    <p class="text-xs sm:text-sm text-bps-grayText leading-relaxed">
+                        Data sekunder berupa <strong>persentase distribusi PDRB menurut 17 lapangan usaha</strong> (tahun 2025) dari publikasi BPS Provinsi Kalimantan Selatan untuk seluruh 11 kabupaten dan 2 kota. Karena berbentuk persentase komposisi, analisis menelaah <strong>proporsi struktur relatif</strong> antarsektor di tiap daerah.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-bps-blueDark font-bold text-sm sm:text-base mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-diagram-project text-bps-orange"></i> Alur Tahapan Analisis Kuantitatif:
+                    </h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                        <!-- Step 1 -->
+                        <div class="bg-white border-t-4 border-bps-blue rounded-xl p-4 shadow-md relative flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="bg-bps-blue text-white text-xs font-bold px-2.5 py-1 rounded-md">Tahap 1</span>
+                                    <i class="fa-solid fa-chart-simple text-bps-blue text-lg"></i>
+                                </div>
+                                <h5 class="font-bold text-bps-blueDark text-sm sm:text-base mb-2">Statistik Deskriptif</h5>
+                                <ul class="text-xs sm:text-sm text-bps-grayText space-y-1.5 list-disc pl-4">
+                                    <li>Ukuran pemusatan (<em>mean, median</em>).</li>
+                                    <li>Ukuran penyebaran (<em>min, max, range, standar deviasi</em>).</li>
+                                    <li>Identifikasi sektor dominan & pemicu ketimpangan antarwilayah.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="bg-white border-t-4 border-bps-green rounded-xl p-4 shadow-md relative flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="bg-bps-green text-white text-xs font-bold px-2.5 py-1 rounded-md">Tahap 2</span>
+                                    <i class="fa-solid fa-compress-arrows-alt text-bps-green text-lg"></i>
+                                </div>
+                                <h5 class="font-bold text-bps-green text-sm sm:text-base mb-2">Reduksi Dimensi (PCA)</h5>
+                                <ul class="text-xs sm:text-sm text-bps-grayText space-y-1.5 list-disc pl-4">
+                                    <li>Mengatasi multikolinearitas 17 variabel lapangan usaha PDRB.</li>
+                                    <li>Proyeksi ke ruang dua dimensi (<strong>PC1</strong> dan <strong>PC2</strong>).</li>
+                                    <li>Visualisasi posisi relatif & keterpisahan antar-kabupaten/kota.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="bg-white border-t-4 border-bps-orange rounded-xl p-4 shadow-md relative flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="bg-bps-orange text-white text-xs font-bold px-2.5 py-1 rounded-md">Tahap 3</span>
+                                    <i class="fa-solid fa-object-group text-bps-orange text-lg"></i>
+                                </div>
+                                <h5 class="font-bold text-bps-orange text-sm sm:text-base mb-2">Klasterisasi Wilayah</h5>
+                                <ul class="text-xs sm:text-sm text-bps-grayText space-y-1.5 list-disc pl-4">
+                                    <li><strong>K-Means++ (K = 3):</strong> Partisi wilayah berbasis jarak <em>centroid</em>.</li>
+                                    <li><strong>Hierarchical (Metode Ward):</strong> Validasi alur penggabungan bertingkat via <em>dendrogram</em>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="bg-white border-t border-slate-200 px-6 py-2 text-[11px] sm:text-xs flex justify-between items-center shrink-0">
+                <span class="font-bold text-bps-blueDark">BADAN PUSAT STATISTIK</span>
+                <span class="hidden sm:inline text-slate-500">Tipologi Struktur Ekonomi Kab/Kota Kalsel (2025)</span>
+                <span class="font-bold text-bps-blueDark slide-counter">3 / 10</span>
+            </footer>
+        </section>
+
+        <!-- =====================================================================
+             SLIDE 4: HASIL 1 - STATISTIK DESKRIPTIF (MEAN & RENTANG)
+             ===================================================================== -->
+        <section class="slide flex-col h-full w-full" data-slide="4">
+            <header class="bg-bps-blueDark text-white px-6 py-3.5 flex items-center justify-between shrink-0">
+                <h2 class="text-base sm:text-xl font-bold tracking-tight">Statistik Deskriptif: Dominasi & Rentang Distribusi PDRB</h2>
+                <div class="hidden sm:flex items-center gap-1.5">
+                    <span class="w-6 h-2 bg-bps-blue rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-green rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-orange rounded-sm"></span>
+                </div>
+            </header>
+            <div class="grid grid-cols-3 h-1 w-full shrink-0">
+                <div class="bg-bps-blue"></div>
+                <div class="bg-bps-green"></div>
+                <div class="bg-bps-orange"></div>
+            </div>
+
+            <div class="slide-body flex-1 p-4 sm:p-6 overflow-y-auto flex flex-col">
+                <!-- Grafik Full-Width Interaktif (Mean & Rentang Min-Max) -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-md border border-slate-200 flex-1 flex flex-col min-h-[380px]">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-bps-blueDark">Rata-Rata (Mean) &amp; Rentang Minimum–Maksimum Distribusi PDRB 17 Lapangan Usaha (%)</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500">Arahkan kursor (hover) pada batang atau titik untuk melihat perbandingan nilai Mean, Minimum, dan Maksimum antar-13 kab/kota</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-semibold shrink-0">
+                            <span class="inline-flex items-center gap-1.5 text-bps-blueDark">
+                                <span class="w-3.5 h-2.5 rounded-sm bg-bps-blue inline-block"></span> Mean (%)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-slate-600">
+                                <span class="w-3 h-3 rounded-full bg-slate-500 inline-block"></span> Minimum
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-bps-orange">
+                                <span class="w-3 h-3 rounded-full bg-bps-orange inline-block"></span> Maksimum
+                            </span>
+                        </div>
+                    </div>
+                    <div class="relative flex-1 w-full min-h-0">
+                        <canvas id="chartMean"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="bg-white border-t border-slate-200 px-6 py-2 text-[11px] sm:text-xs flex justify-between items-center shrink-0">
+                <span class="font-bold text-bps-blueDark">BADAN PUSAT STATISTIK</span>
+                <span class="hidden sm:inline text-slate-500">Tipologi Struktur Ekonomi Kab/Kota Kalsel (2025)</span>
+                <span class="font-bold text-bps-blueDark slide-counter">4 / 10</span>
+            </footer>
+        </section>
+
+        <!-- =====================================================================
+             SLIDE 5: HASIL 2 - KETIMPANGAN ANTARWILAYAH (STANDAR DEVIASI)
+             ===================================================================== -->
+        <section class="slide flex-col h-full w-full" data-slide="5">
+            <header class="bg-bps-blueDark text-white px-6 py-3.5 flex items-center justify-between shrink-0">
+                <h2 class="text-base sm:text-xl font-bold tracking-tight">Tingkat Sebaran / Ketimpangan Antarwilayah (Standar Deviasi)</h2>
+                <div class="hidden sm:flex items-center gap-1.5">
+                    <span class="w-6 h-2 bg-bps-blue rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-green rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-orange rounded-sm"></span>
+                </div>
+            </header>
+            <div class="grid grid-cols-3 h-1 w-full shrink-0">
+                <div class="bg-bps-blue"></div>
+                <div class="bg-bps-green"></div>
+                <div class="bg-bps-orange"></div>
+            </div>
+
+            <div class="slide-body flex-1 p-4 sm:p-6 overflow-y-auto flex flex-col">
+                <!-- Grafik Full-Width Interaktif (Standar Deviasi 17 Lapangan Usaha) -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-md border border-slate-200 flex-1 flex flex-col min-h-[380px]">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-bps-blueDark">Simpangan Baku (Standar Deviasi) Distribusi PDRB 17 Lapangan Usaha (Poin Persentase)</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500">Semakin panjang batang menandakan variasi/ketimpangan distribusi yang semakin lebar antar-13 kab/kota (arahkan kursor untuk detail)</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-semibold shrink-0">
+                            <span class="inline-flex items-center gap-1.5 text-bps-orange">
+                                <span class="w-3.5 h-2.5 rounded-sm bg-bps-orange inline-block"></span> Ketimpangan Ekstrem (&gt;20 pp)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-bps-green">
+                                <span class="w-3.5 h-2.5 rounded-sm bg-bps-green inline-block"></span> Variasi Menengah (3–8 pp)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-bps-blue">
+                                <span class="w-3.5 h-2.5 rounded-sm bg-bps-blue inline-block"></span> Relatif Merata (&lt;3 pp)
+                            </span>
+                        </div>
+                    </div>
+                    <div class="relative flex-1 w-full min-h-0">
+                        <canvas id="chartStdDev"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="bg-white border-t border-slate-200 px-6 py-2 text-[11px] sm:text-xs flex justify-between items-center shrink-0">
+                <span class="font-bold text-bps-blueDark">BADAN PUSAT STATISTIK</span>
+                <span class="hidden sm:inline text-slate-500">Tipologi Struktur Ekonomi Kab/Kota Kalsel (2025)</span>
+                <span class="font-bold text-bps-blueDark slide-counter">5 / 10</span>
+            </footer>
+        </section>
+
+        <!-- =====================================================================
+             SLIDE 6: HASIL 3 - PROPORSI KLASTER WILAYAH (K = 3)
+             ===================================================================== -->
+        <section class="slide flex-col h-full w-full" data-slide="6">
+            <header class="bg-bps-blueDark text-white px-6 py-3.5 flex items-center justify-between shrink-0">
+                <h2 class="text-base sm:text-xl font-bold tracking-tight">Hasil Klasterisasi: Proporsi Klaster Wilayah (K = 3)</h2>
+                <div class="hidden sm:flex items-center gap-1.5">
+                    <span class="w-6 h-2 bg-bps-blue rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-green rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-orange rounded-sm"></span>
+                </div>
+            </header>
+            <div class="grid grid-cols-3 h-1 w-full shrink-0">
+                <div class="bg-bps-blue"></div>
+                <div class="bg-bps-green"></div>
+                <div class="bg-bps-orange"></div>
+            </div>
+
+            <div class="slide-body flex-1 p-5 sm:p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <!-- Donut Chart Interaktif -->
+                <div class="lg:col-span-5 bg-white rounded-xl p-4 shadow-sm border border-slate-200 h-72 sm:h-96 flex flex-col items-center justify-between">
+                    <h3 class="text-xs sm:text-sm font-bold text-bps-blueDark text-center">Proporsi Keanggotaan 13 Kab/Kota</h3>
+                    <div class="relative flex-1 w-full min-h-0 flex items-center justify-center">
+                        <canvas id="chartDonut"></canvas>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none leading-tight">
+                            <span class="text-[11px] text-slate-400 font-semibold">Total</span>
+                            <span class="text-sm sm:text-base font-extrabold text-bps-blueDark">13 Wilayah</span>
+                            <span class="text-[11px] text-slate-500">Kalsel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Detail 3 Klaster -->
+                <div class="lg:col-span-7 flex flex-col gap-3.5">
+                    <div class="bg-bps-orangeLight border-l-4 border-bps-orange rounded-xl p-3.5 sm:p-4 shadow-sm">
+                        <div class="flex justify-between items-center mb-1">
+                            <h3 class="text-bps-orange font-bold text-sm sm:text-base">Cluster 1: Mayoritas Sumber Daya Alam</h3>
+                            <span class="bg-bps-orange text-white text-xs font-bold px-2.5 py-0.5 rounded-full">61,54% (8 Wil.)</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-bps-grayText leading-relaxed">
+                            <strong>Anggota:</strong> Tanah Laut, Kotabaru, Banjar, Tapin, HSS, Tabalong, Tanah Bumbu, Balangan.<br>
+                            <span class="text-slate-600"><i class="fa-solid fa-arrow-right text-bps-orange mr-1"></i> Arus utama struktur ekonomi Kalsel yang bertumpu kuat pada sektor pertambangan dan pertanian.</span>
+                        </p>
+                    </div>
+
+                    <div class="bg-bps-blueLight border-l-4 border-bps-blue rounded-xl p-3.5 sm:p-4 shadow-sm">
+                        <div class="flex justify-between items-center mb-1">
+                            <h3 class="text-bps-blueDark font-bold text-sm sm:text-base">Cluster 0: Agraris-Lahan Basah & Penyangga</h3>
+                            <span class="bg-bps-blue text-white text-xs font-bold px-2.5 py-0.5 rounded-full">30,77% (4 Wil.)</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-bps-grayText leading-relaxed">
+                            <strong>Anggota:</strong> Barito Kuala, Hulu Sungai Tengah (HST), Hulu Sungai Utara (HSU), dan Kota Banjarbaru.<br>
+                            <span class="text-slate-600"><i class="fa-solid fa-arrow-right text-bps-blue mr-1"></i> Non-tambang dengan kombinasi basis pertanian tinggi serta peran pusat layanan pemerintahan & transportasi.</span>
+                        </p>
+                    </div>
+
+                    <div class="bg-bps-greenLight border-l-4 border-bps-green rounded-xl p-3.5 sm:p-4 shadow-sm">
+                        <div class="flex justify-between items-center mb-1">
+                            <h3 class="text-bps-green font-bold text-sm sm:text-base">Cluster 2: Kutub Perkotaan & Jasa Utama</h3>
+                            <span class="bg-bps-green text-white text-xs font-bold px-2.5 py-0.5 rounded-full">7,69% (1 Wil.)</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-bps-grayText leading-relaxed">
+                            <strong>Anggota:</strong> Kota Banjarmasin.<br>
+                            <span class="text-slate-600"><i class="fa-solid fa-arrow-right text-bps-green mr-1"></i> Pusat perdagangan, logistik, industri pengolahan, serta jasa keuangan terdiversifikasi.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="bg-white border-t border-slate-200 px-6 py-2 text-[11px] sm:text-xs flex justify-between items-center shrink-0">
+                <span class="font-bold text-bps-blueDark">BADAN PUSAT STATISTIK</span>
+                <span class="hidden sm:inline text-slate-500">Tipologi Struktur Ekonomi Kab/Kota Kalsel (2025)</span>
+                <span class="font-bold text-bps-blueDark slide-counter">6 / 10</span>
+            </footer>
+        </section>
+
+        <!-- =====================================================================
+             SLIDE 7: HASIL 4 - VISUALISASI RUANG PCA & DENDROGRAM
+             ===================================================================== -->
+        <section class="slide flex-col h-full w-full" data-slide="7">
+            <header class="bg-bps-blueDark text-white px-6 py-3.5 flex items-center justify-between shrink-0">
+                <h2 class="text-base sm:text-xl font-bold tracking-tight">Pemetaan Geometris Ruang PCA & Validasi Hierarkis</h2>
+                <div class="hidden sm:flex items-center gap-1.5">
+                    <span class="w-6 h-2 bg-bps-blue rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-green rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-orange rounded-sm"></span>
+                </div>
+            </header>
+            <div class="grid grid-cols-3 h-1 w-full shrink-0">
+                <div class="bg-bps-blue"></div>
+                <div class="bg-bps-green"></div>
+                <div class="bg-bps-orange"></div>
+            </div>
+
+            <div class="slide-body flex-1 p-5 sm:p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <!-- Scatter Plot PCA -->
+                <div class="lg:col-span-7 bg-white rounded-xl p-4 shadow-sm border border-slate-200 h-72 sm:h-96 flex flex-col">
+                    <h3 class="text-xs sm:text-sm font-bold text-bps-blueDark mb-1 text-center">Scatter Plot K-Means++ (K = 3) pada Ruang Komponen Utama (PC1 vs PC2)</h3>
+                    <div class="relative flex-1 w-full">
+                        <canvas id="chartScatter"></canvas>
+                    </div>
+                </div>
+
+                <!-- Interpretasi PCA & Dendrogram -->
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <div class="bg-bps-blueLight border-l-4 border-bps-blue rounded-xl p-4 shadow-sm">
+                        <h3 class="text-bps-blueDark font-bold text-sm sm:text-base mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-compass text-bps-blue"></i> Interpretasi Ruang PCA
+                        </h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-bps-grayText list-disc pl-4 leading-relaxed">
+                            <li><strong>Polarisasi Sumbu PC1:</strong> Banjarmasin terpisah ekstrem di kutub kiri (<strong>PC1 = −13,31</strong>), berlawanan dengan gugus kabupaten tambang di sisi kanan.</li>
+                            <li><strong>Pergeseran Banjarbaru:</strong> Menempati posisi unik di sisi bawah (<strong>PC2 = −2,47</strong>) karena dominasi transportasi (27,69%) dan administrasi pemerintahan (11,15%).</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-bps-greenLight border-l-4 border-bps-green rounded-xl p-4 shadow-sm">
+                        <h3 class="text-bps-green font-bold text-sm sm:text-base mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-sitemap"></i> Validasi Hierarchical (Metode Ward)
+                        </h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-bps-grayText list-disc pl-4 leading-relaxed">
+                            <li>Dendrogram Ward mengonfirmasi <strong>100% konsistensi</strong> keanggotaan K = 3 pada jarak potong <strong>d ≈ 8,00</strong>.</li>
+                            <li>Cabang 8 kabupaten dan 4 wilayah baru menyatu pada jarak <strong>11,45</strong>, lalu bertemu Banjarmasin pada puncak tertinggi <strong>19,60</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="bg-white border-t border-slate-200 px-6 py-2 text-[11px] sm:text-xs flex justify-between items-center shrink-0">
+                <span class="font-bold text-bps-blueDark">BADAN PUSAT STATISTIK</span>
+                <span class="hidden sm:inline text-slate-500">Tipologi Struktur Ekonomi Kab/Kota Kalsel (2025)</span>
+                <span class="font-bold text-bps-blueDark slide-counter">7 / 10</span>
+            </footer>
+        </section>
+
+        <!-- =====================================================================
+             SLIDE 8: KARAKTERISTIK SEKTORAL MASING-MASING KLASTER (TABEL KOMPARASI)
+             ===================================================================== -->
+        <section class="slide flex-col h-full w-full" data-slide="8">
+            <header class="bg-bps-blueDark text-white px-6 py-3.5 flex items-center justify-between shrink-0">
+                <h2 class="text-base sm:text-xl font-bold tracking-tight">Profil Komposisi Sektoral Tiap Tipologi Klaster</h2>
+                <div class="hidden sm:flex items-center gap-1.5">
+                    <span class="w-6 h-2 bg-bps-blue rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-green rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-orange rounded-sm"></span>
+                </div>
+            </header>
+            <div class="grid grid-cols-3 h-1 w-full shrink-0">
+                <div class="bg-bps-blue"></div>
+                <div class="bg-bps-green"></div>
+                <div class="bg-bps-orange"></div>
+            </div>
+
+            <div class="slide-body flex-1 p-5 sm:p-6 overflow-y-auto flex flex-col justify-center">
+                <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-md bg-white">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-bps-blueDark text-white">
+                                <th class="py-3 px-4 font-bold w-1/5">Tipologi Klaster</th>
+                                <th class="py-3 px-3 font-bold text-center w-16">Jml</th>
+                                <th class="py-3 px-4 font-bold w-1/4">Anggota Wilayah</th>
+                                <th class="py-3 px-4 font-bold">Karakteristik Struktur PDRB Dominan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <!-- Cluster 1 -->
+                            <tr class="bg-bps-orangeLight/50 hover:bg-bps-orangeLight/80 transition-colors">
+                                <td class="py-3.5 px-4 font-bold text-bps-orange align-top">
+                                    Cluster 1<br>
+                                    <span class="text-xs font-medium text-slate-600">(Berbasis SDA)</span>
+                                </td>
+                                <td class="py-3.5 px-3 font-extrabold text-center text-bps-blueDark align-top">8</td>
+                                <td class="py-3.5 px-4 text-bps-grayText align-top font-medium">
+                                    Tanah Laut, Kotabaru, Banjar, Tapin, HSS, Tabalong, Tanah Bumbu, Balangan
+                                </td>
+                                <td class="py-3.5 px-4 text-bps-grayText align-top">
+                                    <ul class="list-disc pl-4 space-y-1">
+                                        <li><strong>Pertambangan besar:</strong> 18,81% – 70,25%.</li>
+                                        <li><strong>Pertanian kuat:</strong> 8,47% – 19,21%.</li>
+                                        <li>Industri pengolahan menonjol di Kotabaru (28,79%).</li>
+                                    </ul>
+                                </td>
+                            </tr>
+
+                            <!-- Cluster 0 -->
+                            <tr class="bg-bps-blueLight/50 hover:bg-bps-blueLight/80 transition-colors">
+                                <td class="py-3.5 px-4 font-bold text-bps-blueDark align-top">
+                                    Cluster 0<br>
+                                    <span class="text-xs font-medium text-slate-600">(Agraris & Layanan)</span>
+                                </td>
+                                <td class="py-3.5 px-3 font-extrabold text-center text-bps-blueDark align-top">4</td>
+                                <td class="py-3.5 px-4 text-bps-grayText align-top font-medium">
+                                    Barito Kuala, HST, HSU, Kota Banjarbaru
+                                </td>
+                                <td class="py-3.5 px-4 text-bps-grayText align-top">
+                                    <ul class="list-disc pl-4 space-y-1">
+                                        <li><strong>Pertambangan sangat kecil:</strong> 0,08% – 2,54%.</li>
+                                        <li><strong>Pertanian tinggi (3 kab.):</strong> 16,33% – 26,65%.</li>
+                                        <li>Konstruksi (8,57–14,70%), Perdagangan (11,49–16,53%), Adm. Pemerintahan (7,28–11,15%), & Transportasi (27,69% di Banjarbaru).</li>
+                                    </ul>
+                                </td>
+                            </tr>
+
+                            <!-- Cluster 2 -->
+                            <tr class="bg-bps-greenLight/50 hover:bg-bps-greenLight/80 transition-colors">
+                                <td class="py-3.5 px-4 font-bold text-bps-green align-top">
+                                    Cluster 2<br>
+                                    <span class="text-xs font-medium text-slate-600">(Pusat Perkotaan)</span>
+                                </td>
+                                <td class="py-3.5 px-3 font-extrabold text-center text-bps-blueDark align-top">1</td>
+                                <td class="py-3.5 px-4 text-bps-grayText align-top font-medium">
+                                    Kota Banjarmasin
+                                </td>
+                                <td class="py-3.5 px-4 text-bps-grayText align-top">
+                                    <ul class="list-disc pl-4 space-y-1">
+                                        <li><strong>Pertambangan 0,00%</strong> & Pertanian hanya 2,25%.</li>
+                                        <li><strong>Struktur terdiversifikasi:</strong> Industri Pengolahan (15,91%), Perdagangan (12,93%), Transportasi (12,70%), & Jasa Keuangan (12,18%).</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <footer class="bg-white border-t border-slate-200 px-6 py-2 text-[11px] sm:text-xs flex justify-between items-center shrink-0">
+                <span class="font-bold text-bps-blueDark">BADAN PUSAT STATISTIK</span>
+                <span class="hidden sm:inline text-slate-500">Tipologi Struktur Ekonomi Kab/Kota Kalsel (2025)</span>
+                <span class="font-bold text-bps-blueDark slide-counter">8 / 10</span>
+            </footer>
+        </section>
+
+        <!-- =====================================================================
+             SLIDE 9: REKOMENDASI KEBIJAKAN PEMBANGUNAN WILAYAH
+             ===================================================================== -->
+        <section class="slide flex-col h-full w-full" data-slide="9">
+            <header class="bg-bps-blueDark text-white px-6 py-3.5 flex items-center justify-between shrink-0">
+                <h2 class="text-base sm:text-xl font-bold tracking-tight">Rekomendasi Kebijakan Pembangunan Berbasis Tipologi</h2>
+                <div class="hidden sm:flex items-center gap-1.5">
+                    <span class="w-6 h-2 bg-bps-blue rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-green rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-orange rounded-sm"></span>
+                </div>
+            </header>
+            <div class="grid grid-cols-3 h-1 w-full shrink-0">
+                <div class="bg-bps-blue"></div>
+                <div class="bg-bps-green"></div>
+                <div class="bg-bps-orange"></div>
+            </div>
+
+            <div class="slide-body flex-1 p-5 sm:p-6 overflow-y-auto flex flex-col justify-between gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1 items-stretch">
+                    <!-- Rekomendasi Cluster 1 -->
+                    <div class="bg-white border-t-4 border-bps-orange rounded-xl p-4 shadow-md flex flex-col">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-8 h-8 rounded-lg bg-bps-orangeLight text-bps-orange flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-industry"></i>
+                            </span>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-bps-orange block">Cluster 1 (8 Kab.)</span>
+                                <h3 class="font-bold text-bps-blueDark text-sm sm:text-base">Diversifikasi & Hilirisasi</h3>
+                            </div>
+                        </div>
+                        <ul class="text-xs sm:text-sm text-bps-grayText space-y-2 list-disc pl-4 mt-2 leading-relaxed">
+                            <li>Mengurangi kerentanan daerah terhadap fluktuasi harga komoditas tambang global.</li>
+                            <li>Mendorong hilirisasi produk pertanian, perkebunan, dan perikanan lokal.</li>
+                            <li>Memperkuat pengembangan industri pengolahan bernilai tambah (seperti model di Kotabaru).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Rekomendasi Cluster 0 -->
+                    <div class="bg-white border-t-4 border-bps-blue rounded-xl p-4 shadow-md flex flex-col">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-8 h-8 rounded-lg bg-bps-blueLight text-bps-blue flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-wheat-awn"></i>
+                            </span>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-bps-blue block">Cluster 0 (4 Wil.)</span>
+                                <h3 class="font-bold text-bps-blueDark text-sm sm:text-base">Penguatan Basis Agraris</h3>
+                            </div>
+                        </div>
+                        <ul class="text-xs sm:text-sm text-bps-grayText space-y-2 list-disc pl-4 mt-2 leading-relaxed">
+                            <li>Peningkatan produktivitas usaha tani dan perikanan lahan basah (Batola, HST, HSU).</li>
+                            <li>Optimalisasi tata kelola air, irigasi, dan lahan pertanian berkelanjutan.</li>
+                            <li>Integrasi rantai pasok pangan menuju simpul distribusi dan konsumsi di Banjarbaru.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Rekomendasi Cluster 2 -->
+                    <div class="bg-white border-t-4 border-bps-green rounded-xl p-4 shadow-md flex flex-col">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-8 h-8 rounded-lg bg-bps-greenLight text-bps-green flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-city"></i>
+                            </span>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-bps-green block">Cluster 2 (1 Kota)</span>
+                                <h3 class="font-bold text-bps-blueDark text-sm sm:text-base">Simpul Jasa & Konektivitas</h3>
+                            </div>
+                        </div>
+                        <ul class="text-xs sm:text-sm text-bps-grayText space-y-2 list-disc pl-4 mt-2 leading-relaxed">
+                            <li>Peningkatan efisiensi perdagangan modern, logistik pelabuhan, dan jasa keuangan di Banjarmasin.</li>
+                            <li>Penguatan konektivitas infrastruktur antarklaster agar pertumbuhan ekonomi berjalan inklusif.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Banner Sinergi Lintas Klaster -->
+                <div class="bg-bps-blueDark text-white rounded-xl p-3.5 sm:p-4 text-center shadow-md flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-link text-bps-orange text-lg"></i>
+                    <p class="text-xs sm:text-sm">
+                        <strong class="text-bps-orange">Sinergi Lintas Klaster:</strong> Menghubungkan sentra bahan baku & hilirisasi (<strong>Cluster 1</strong>), lumbung pangan & penyangga layanan (<strong>Cluster 0</strong>), dengan hub logistik & keuangan (<strong>Cluster 2</strong>).
+                    </p>
+                </div>
+            </div>
+
+            <footer class="bg-white border-t border-slate-200 px-6 py-2 text-[11px] sm:text-xs flex justify-between items-center shrink-0">
+                <span class="font-bold text-bps-blueDark">BADAN PUSAT STATISTIK</span>
+                <span class="hidden sm:inline text-slate-500">Tipologi Struktur Ekonomi Kab/Kota Kalsel (2025)</span>
+                <span class="font-bold text-bps-blueDark slide-counter">9 / 10</span>
+            </footer>
+        </section>
+
+        <!-- =====================================================================
+             SLIDE 10: PENUTUP & DAFTAR PUSTAKA UTAMA
+             ===================================================================== -->
+        <section class="slide flex-col h-full w-full" data-slide="10">
+            <header class="bg-bps-blueDark text-white px-6 py-3.5 flex items-center justify-between shrink-0">
+                <h2 class="text-base sm:text-xl font-bold tracking-tight">Kesimpulan & Referensi Utama</h2>
+                <div class="hidden sm:flex items-center gap-1.5">
+                    <span class="w-6 h-2 bg-bps-blue rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-green rounded-sm"></span>
+                    <span class="w-6 h-2 bg-bps-orange rounded-sm"></span>
+                </div>
+            </header>
+            <div class="grid grid-cols-3 h-1 w-full shrink-0">
+                <div class="bg-bps-blue"></div>
+                <div class="bg-bps-green"></div>
+                <div class="bg-bps-orange"></div>
+            </div>
+
+            <div class="slide-body flex-1 p-5 sm:p-7 overflow-y-auto flex flex-col justify-between gap-4">
+                <!-- Ringkasan Temuan -->
+                <div class="bg-bps-blueLight/80 border-l-4 border-bps-blueDark rounded-xl p-4 sm:p-5 shadow-sm">
+                    <h3 class="text-bps-blueDark font-bold text-sm sm:text-base mb-2.5 flex items-center gap-2">
+                        <i class="fa-solid fa-check-double text-bps-green"></i> Ringkasan Temuan Utama
+                    </h3>
+                    <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-bps-grayText leading-relaxed">
+                        <li>Ketimpangan struktur PDRB antar-13 kab/kota di Kalimantan Selatan terutama dipicu oleh variasi tajam pada sektor <strong>Pertambangan (SD = 23,38 pp)</strong>, Pertanian, Industri Pengolahan, dan Transportasi.</li>
+                        <li>Pendekatan <strong>PCA</strong>, <strong>K-Means++</strong>, dan <strong>Hierarchical Clustering (Ward)</strong> secara konsisten memetakan Kalsel ke dalam <strong>3 tipologi wilayah</strong>: 8 kabupaten berbasis SDA, 4 wilayah agraris-layanan, dan 1 kutub perkotaan/jasa.</li>
+                        <li>Perencanaan pembangunan daerah perlu dirancang secara spesifik mengikuti karakter masing-masing klaster untuk mendorong hilirisasi dan pemerataan ekonomi.</li>
+                    </ol>
+                </div>
+
+                <!-- Referensi Utama -->
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                    <h4 class="text-bps-blueDark font-bold text-xs sm:text-sm mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-book-bookmark text-bps-orange"></i> Referensi Utama
+                    </h4>
+                    <ul class="space-y-1.5 text-[11px] sm:text-xs text-slate-600 list-disc pl-4">
+                        <li>Badan Pusat Statistik Provinsi Kalimantan Selatan. (2026). <em>Produk Domestik Regional Bruto Kabupaten/Kota di Provinsi Kalimantan Selatan Menurut Lapangan Usaha 2025</em>.</li>
+                        <li>Agustine, V., Ashari, I. F., Chrisna, R., &amp; Hadi, T. (2025). Clustering of Regions in Lampung Province based on social and economic aspects using the K-Means algorithm with PCA optimization. <em>Jurnal Ekonomi &amp; Studi Pembangunan</em>, 26(2), 192–208.</li>
+                        <li>Wahyudi, G. R., Rahmaddeni, Dini, E., Adrianto, S., &amp; Fadila, R. (2025). Pengelompokan Kabupaten di Indonesia untuk Pemetaan Daerah Menggunakan Algoritma K-Means. <em>MALCOM</em>, 5(3), 1143–1151.</li>
+                        <li>Maisaroh, A., &amp; Amin, C. (2025). Analisis Ketimpangan Ekonomi dan Klasifikasi Wilayah di Pulau Kalimantan Tahun 2014–2025. <em>El-Jughrafiyah</em>, 05(02), 448–457.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="bg-white border-t border-slate-200 px-6 py-2 text-[11px] sm:text-xs flex justify-between items-center shrink-0">
+                <span class="font-bold text-bps-blueDark">BADAN PUSAT STATISTIK</span>
+                <span class="hidden sm:inline text-slate-500">Tipologi Struktur Ekonomi Kab/Kota Kalsel (2025)</span>
+                <span class="font-bold text-bps-blueDark slide-counter">10 / 10</span>
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         BILAH KONTROL NAVIGASI BAWAH (FLOATING CONTROLS)
+         ===================================================================== -->
+    <nav class="mt-3 flex items-center gap-2 sm:gap-3 bg-slate-800/90 backdrop-blur-md text-white px-4 py-2 rounded-full shadow-lg border border-slate-700 z-50">
+        <button id="btn-prev" onclick="changeSlide(-1)" class="p-2 hover:bg-bps-blue rounded-full transition-colors disabled:opacity-30 disabled:cursor-not-allowed" title="Slide Sebelumnya (Panah Kiri)">
+            <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
+        </button>
+
+        <!-- Indikator Titik Slide -->
+        <div id="slide-dots" class="flex items-center gap-1.5 px-2"></div>
+
+        <button id="btn-next" onclick="changeSlide(1)" class="p-2 hover:bg-bps-blue rounded-full transition-colors disabled:opacity-30 disabled:cursor-not-allowed" title="Slide Berikutnya (Panah Kanan / Spasi)">
+            <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
+        </button>
+
+        <div class="h-4 w-[1px] bg-slate-600 mx-1"></div>
+
+        <button onclick="toggleFullscreen()" class="p-2 hover:bg-bps-orange rounded-full transition-colors text-xs sm:text-sm" title="Layar Penuh (Fullscreen)">
+            <i id="fullscreen-icon" class="fa-solid fa-expand"></i>
+        </button>
+    </nav>
+
+    <!-- =====================================================================
+         JAVASCRIPT: LOGIKA SLIDE & GRAFIK INTERAKTIF CHART.JS
+         ===================================================================== -->
+    <script>
+        let currentSlide = 1;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const dotsContainer = document.getElementById('slide-dots');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+
+        // Membuat indikator titik navigasi
+        for (let i = 1; i <= totalSlides; i++) {
+            const dot = document.createElement('button');
+            dot.className = `h-2 rounded-full transition-all duration-300 ${i === 1 ? 'w-6 bg-bps-orange' : 'w-2 bg-slate-500 hover:bg-slate-300'}`;
+            dot.setAttribute('aria-label', `Ke Slide ${i}`);
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateUI() {
+            slides.forEach((slide, idx) => {
+                const slideNum = idx + 1;
+                if (slideNum === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Perbarui titik navigasi
+            const dots = dotsContainer.querySelectorAll('button');
+            dots.forEach((dot, idx) => {
+                if (idx + 1 === currentSlide) {
+                    dot.className = 'h-2 w-6 rounded-full bg-bps-orange transition-all duration-300';
+                } else {
+                    dot.className = 'h-2 w-2 rounded-full bg-slate-500 hover:bg-slate-300 transition-all duration-300';
+                }
+            });
+
+            // Status tombol Prev/Next
+            btnPrev.disabled = currentSlide === 1;
+            btnNext.disabled = currentSlide === totalSlides;
+        }
+
+        function changeSlide(step) {
+            const target = currentSlide + step;
+            if (target >= 1 && target <= totalSlides) {
+                currentSlide = target;
+                updateUI();
+            }
+        }
+
+        function goToSlide(num) {
+            if (num >= 1 && num <= totalSlides) {
+                currentSlide = num;
+                updateUI();
+            }
+        }
+
+        // Navigasi Keyboard (Panah Kiri/Kanan, Spasi)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                changeSlide(-1);
+            }
+        });
+
+        // Navigasi Sentuh (Swipe) untuk Perangkat Mobile/Tablet
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const container = document.getElementById('presentation-container');
+
+        container.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        container.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const threshold = 50;
+            if (touchEndX < touchStartX - threshold) changeSlide(1);
+            if (touchEndX > touchStartX + threshold) changeSlide(-1);
+        }
+
+        // Toggle Fullscreen
+        function toggleFullscreen() {
+            const icon = document.getElementById('fullscreen-icon');
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+                icon.classList.replace('fa-expand', 'fa-compress');
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                    icon.classList.replace('fa-compress', 'fa-expand');
+                }
+            }
+        }
+
+        // =====================================================================
+        // INISIALISASI GRAFIK INTERAKTIF (CHART.JS)
+        // =====================================================================
+        window.onload = function () {
+            updateUI();
+
+            // 1. Grafik Rata-Rata & Rentang Min-Max Distribusi PDRB 17 Sektor (Slide 4)
+            const ctxMean = document.getElementById('chartMean').getContext('2d');
+            const sectorMeanLabels = [
+                'Pertambangan dan Penggalian',
+                'Pertanian, Kehutanan, dan Perikanan',
+                'Perdagangan Besar & Eceran',
+                'Industri Pengolahan',
+                'Konstruksi',
+                'Transportasi dan Pergudangan',
+                'Administrasi Pemerintahan',
+                'Jasa Pendidikan',
+                'Informasi dan Komunikasi',
+                'Jasa Keuangan dan Asuransi',
+                'Penyediaan Akomodasi & Makan Minum',
+                'Real Estat',
+                'Jasa Kesehatan & Kegiatan Sosial',
+                'Jasa Lainnya',
+                'Jasa Perusahaan',
+                'Pengadaan Air & Pengelolaan Sampah',
+                'Pengadaan Listrik dan Gas'
+            ];
+            const meanVals = [23.77, 13.97, 10.73, 10.24, 8.12, 7.24, 6.05, 4.98, 3.53, 2.41, 2.37, 2.28, 2.06, 1.29, 0.46, 0.37, 0.12];
+            const minVals  = [0.00,  2.25,  6.14,  1.83,  4.25, 2.21, 3.41, 1.85, 0.72, 0.56, 0.65, 1.02, 0.71, 0.45, 0.09, 0.12, 0.03];
+            const maxVals  = [70.25, 26.65, 16.53, 28.79, 14.70, 27.69, 11.15, 9.41, 6.57, 12.18, 4.22, 3.94, 5.37, 2.43, 2.96, 1.19, 0.40];
+
+            // Plugin khusus menggambar garis rentang Min-Max serta label nilai di ujung titik Maksimum
+            const rangeLinePlugin = {
+                id: 'rangeLinePlugin',
+                afterDatasetsDraw(chart) {
+                    const { ctx } = chart;
+                    const minMeta = chart.getDatasetMeta(1);
+                    const maxMeta = chart.getDatasetMeta(2);
+                    ctx.save();
+                    for (let i = 0; i < minMeta.data.length; i++) {
+                        const minPt = minMeta.data[i];
+                        const maxPt = maxMeta.data[i];
+                        if (!minPt || !maxPt) continue;
+
+                        // Garis penghubung Min ke Max
+                        ctx.beginPath();
+                        ctx.moveTo(minPt.x, minPt.y);
+                        ctx.lineTo(maxPt.x, maxPt.y);
+                        ctx.strokeStyle = 'rgba(100, 116, 139, 0.65)';
+                        ctx.lineWidth = 2.2;
+                        ctx.stroke();
+
+                        // Label ringkas Mean & Max di sebelah kanan titik Maksimum
+                        ctx.font = '600 10px Inter, sans-serif';
+                        ctx.fillStyle = '#003865';
+                        ctx.textAlign = 'left';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(`Mean: ${meanVals[i].toFixed(2)}% (Max: ${maxVals[i].toFixed(2)}%)`, maxPt.x + 8, maxPt.y);
+                    }
+                    ctx.restore();
+                }
+            };
+
+            new Chart(ctxMean, {
+                type: 'bar',
+                data: {
+                    labels: sectorMeanLabels,
+                    datasets: [
+                        {
+                            type: 'bar',
+                            label: 'Mean (%)',
+                            data: meanVals,
+                            backgroundColor: 'rgba(0, 102, 178, 0.85)',
+                            hoverBackgroundColor: '#003865',
+                            borderColor: '#003865',
+                            borderWidth: 1,
+                            borderRadius: 4,
+                            barPercentage: 0.72,
+                            order: 3
+                        },
+                        {
+                            type: 'scatter',
+                            label: 'Minimum (%)',
+                            data: minVals.map((v, i) => ({ x: v, y: i })),
+                            backgroundColor: '#64748b',
+                            borderColor: '#ffffff',
+                            borderWidth: 1.5,
+                            pointRadius: 4.5,
+                            pointHoverRadius: 6.5,
+                            order: 2
+                        },
+                        {
+                            type: 'scatter',
+                            label: 'Maksimum (%)',
+                            data: maxVals.map((v, i) => ({ x: v, y: i })),
+                            backgroundColor: '#E87722',
+                            borderColor: '#ffffff',
+                            borderWidth: 1.5,
+                            pointRadius: 5,
+                            pointHoverRadius: 7,
+                            order: 1
+                        }
+                    ]
+                },
+                plugins: [rangeLinePlugin],
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        axis: 'y',
+                        intersect: false
+                    },
+                    layout: {
+                        padding: { right: 135 }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#003865',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: (ctx) => {
+                                    if (ctx.datasetIndex === 0) {
+                                        return ` Rata-Rata (Mean): ${ctx.raw.toFixed(2)}%`;
+                                    }
+                                    return ` ${ctx.dataset.label}: ${ctx.raw.x.toFixed(2)}%`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 85,
+                            title: {
+                                display: true,
+                                text: 'Distribusi Persentase PDRB (%)',
+                                font: { size: 11, weight: '700' },
+                                color: '#003865'
+                            },
+                            grid: { color: '#e2e8f0' },
+                            ticks: { font: { size: 10 }, color: '#475569' }
+                        },
+                        y: {
+                            grid: { color: '#f1f5f9' },
+                            ticks: { font: { size: 10, weight: '600' }, color: '#1e293b', autoSkip: false }
+                        }
+                    }
+                }
+            });
+
+            // 2. Grafik Standar Deviasi Antarwilayah 17 Sektor (Slide 5)
+            const ctxStd = document.getElementById('chartStdDev').getContext('2d');
+            const stdLabels = [
+                '🥇 Pertambangan dan Penggalian',
+                '🌾 Pertanian, Kehutanan, dan Perikanan',
+                '🏭 Industri Pengolahan',
+                '🚚 Transportasi dan Pergudangan',
+                '🛒 Perdagangan Besar & Eceran',
+                '🏗️ Konstruksi',
+                '🏦 Jasa Keuangan dan Asuransi',
+                '🏛️ Administrasi Pemerintahan',
+                '🎓 Jasa Pendidikan',
+                '📡 Informasi dan Komunikasi',
+                '🏥 Jasa Kesehatan & Kegiatan Sosial',
+                '🏨 Penyediaan Akomodasi & Makan Minum',
+                '🏘️ Real Estat',
+                '💼 Jasa Perusahaan',
+                '🛠️ Jasa Lainnya',
+                '💧 Pengadaan Air & Pengelolaan Sampah',
+                '⚡ Pengadaan Listrik dan Gas'
+            ];
+            const stdVals = [23.38, 7.28, 6.83, 6.77, 3.77, 3.42, 3.02, 2.79, 2.37, 1.66, 1.35, 1.28, 1.13, 0.76, 0.68, 0.32, 0.10];
+
+            // Plugin label nilai Standar Deviasi langsung di ujung kanan setiap batang
+            const stdValueLabelPlugin = {
+                id: 'stdValueLabelPlugin',
+                afterDatasetsDraw(chart) {
+                    const { ctx } = chart;
+                    const meta = chart.getDatasetMeta(0);
+                    ctx.save();
+                    meta.data.forEach((bar, i) => {
+                        ctx.font = '700 10px Inter, sans-serif';
+                        ctx.fillStyle = '#003865';
+                        ctx.textAlign = 'left';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(`${stdVals[i].toFixed(2)} pp`, bar.x + 8, bar.y);
+                    });
+                    ctx.restore();
+                }
+            };
+
+            new Chart(ctxStd, {
+                type: 'bar',
+                data: {
+                    labels: stdLabels,
+                    datasets: [{
+                        label: 'Standar Deviasi (pp)',
+                        data: stdVals,
+                        backgroundColor: stdVals.map(v => v > 20 ? 'rgba(232, 119, 34, 0.9)' : (v >= 3 ? 'rgba(84, 158, 57, 0.88)' : 'rgba(0, 102, 178, 0.82)')),
+                        hoverBackgroundColor: '#003865',
+                        borderColor: stdVals.map(v => v > 20 ? '#c25e12' : (v >= 3 ? '#3d7628' : '#003865')),
+                        borderWidth: 1,
+                        borderRadius: 4,
+                        barPercentage: 0.74
+                    }]
+                },
+                plugins: [stdValueLabelPlugin],
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        axis: 'y',
+                        intersect: false
+                    },
+                    layout: {
+                        padding: { right: 58 }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#003865',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: (ctx) => {
+                                    const val = ctx.raw;
+                                    const kategori = val > 20 ? 'Ketimpangan Ekstrem' : (val >= 3 ? 'Variasi Menengah' : 'Relatif Merata');
+                                    return ` Standar Deviasi: ${val.toFixed(2)} pp (${kategori})`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 26,
+                            title: {
+                                display: true,
+                                text: 'Standar Deviasi Antarwilayah (Poin Persentase / pp)',
+                                font: { size: 11, weight: '700' },
+                                color: '#003865'
+                            },
+                            grid: { color: '#e2e8f0' },
+                            ticks: { font: { size: 10 }, color: '#475569' }
+                        },
+                        y: {
+                            grid: { color: '#f1f5f9' },
+                            ticks: { font: { size: 10, weight: '600' }, color: '#1e293b', autoSkip: false }
+                        }
+                    }
+                }
+            });
+
+            // 3. Grafik Donut Proporsi Klaster (Slide 6)
+            const ctxDonut = document.getElementById('chartDonut').getContext('2d');
+            new Chart(ctxDonut, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        'Cluster 1 (8 Wil. - 61,54%)',
+                        'Cluster 0 (4 Wil. - 30,77%)',
+                        'Cluster 2 (1 Wil. - 7,69%)'
+                    ],
+                    datasets: [{
+                        data: [61.54, 30.77, 7.69],
+                        backgroundColor: ['#E87722', '#0066B2', '#549E39'],
+                        borderColor: '#ffffff',
+                        borderWidth: 3,
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '58%',
+                    layout: {
+                        padding: 0
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 10, weight: '600' },
+                                boxWidth: 12,
+                                padding: 10
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 4. Grafik Scatter Plot PCA (Slide 7)
+            const ctxScatter = document.getElementById('chartScatter').getContext('2d');
+            new Chart(ctxScatter, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Cluster 0 (4 Wil.)',
+                            data: [
+                                { x: -3.30, y: 1.68, name: 'Barito Kuala' },
+                                { x: -1.55, y: 0.55, name: 'Hulu Sungai Tengah (HST)' },
+                                { x: -3.00, y: 0.08, name: 'Hulu Sungai Utara (HSU)' },
+                                { x: -0.80, y: -2.47, name: 'Kota Banjarbaru' }
+                            ],
+                            backgroundColor: '#0066B2',
+                            pointRadius: 6,
+                            pointHoverRadius: 8
+                        },
+                        {
+                            label: 'Cluster 1 (8 Wil.)',
+                            data: [
+                                { x: 2.95, y: 1.54, name: 'Kotabaru' },
+                                { x: 2.40, y: 0.24, name: 'Tanah Laut' },
+                                { x: 3.10, y: 0.18, name: 'Tanah Bumbu' },
+                                { x: 1.90, y: -0.05, name: 'Hulu Sungai Selatan (HSS)' },
+                                { x: 1.60, y: -0.32, name: 'Banjar' },
+                                { x: 2.90, y: -0.29, name: 'Tapin' },
+                                { x: 3.15, y: -0.38, name: 'Tabalong' },
+                                { x: 4.30, y: -0.52, name: 'Balangan' }
+                            ],
+                            backgroundColor: '#E87722',
+                            pointRadius: 6,
+                            pointHoverRadius: 8
+                        },
+                        {
+                            label: 'Cluster 2 (Banjarmasin)',
+                            data: [
+                                { x: -13.31, y: -0.28, name: 'Kota Banjarmasin' }
+                            ],
+                            backgroundColor: '#549E39',
+                            pointRadius: 7,
+                            pointHoverRadius: 9
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { size: 10, weight: '600' }, boxWidth: 10 }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => {
+                                    const pt = ctx.raw;
+                                    return ` ${pt.name} (PC1: ${pt.x}, PC2: ${pt.y})`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'PC1 (Ekstraktif vs Jasa Perkotaan)', font: { size: 10, weight: 'bold' } },
+                            min: -15,
+                            max: 6,
+                            grid: {
+                                color: (ctx) => ctx.tick.value === 0 ? '#64748b' : '#e2e8f0',
+                                lineWidth: (ctx) => ctx.tick.value === 0 ? 1.5 : 1
+                            }
+                        },
+                        y: {
+                            title: { display: true, text: 'PC2', font: { size: 10, weight: 'bold' } },
+                            min: -3,
+                            max: 2.2,
+                            grid: {
+                                color: (ctx) => ctx.tick.value === 0 ? '#64748b' : '#e2e8f0',
+                                lineWidth: (ctx) => ctx.tick.value === 0 ? 1.5 : 1
+                            }
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
